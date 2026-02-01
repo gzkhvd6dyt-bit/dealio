@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dealio - Bons plans gadgets</title>
+
+<style>
+body {
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+  background:#0f0f0f;
+  color:white;
+}
+header {
+  padding:20px;
+  text-align:center;
+  background:#111;
+  border-bottom:1px solid #222;
+}
+header h1 { margin:0; color:#00ffd5; }
+.container { padding:15px; }
+.card {
+  background:#1a1a1a;
+  border-radius:12px;
+  padding:15px;
+  margin-bottom:15px;
+}
+.card h3 { margin-top:0; }
+.card p { font-size:14px; opacity:0.8; }
+.card a {
+  display:block;
+  margin-top:10px;
+  padding:12px;
+  text-align:center;
+  background:#00ffd5;
+  color:black;
+  text-decoration:none;
+  border-radius:8px;
+  font-weight:bold;
+}
+footer {
+  text-align:center;
+  font-size:12px;
+  opacity:0.6;
+  padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🔥 Dealio</h1>
+  <p>Les meilleurs bons plans gadgets</p>
+</header>
+
+<div class="container" id="products"></div>
+
+<footer>
+  Liens affiliés Amazon • © Dealio
+</footer>
+
+<script>
+const products = JSON.parse(localStorage.getItem("dealio_products")) || [];
+
+const container = document.getElementById("products");
+
+if(products.length === 0){
+  container.innerHTML = "<p>Aucun bon plan pour le moment 🔜</p>";
+}
+
+products.forEach(p => {
+  container.innerHTML += `
+    <div class="card">
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      <a href="${p.link}" target="_blank">Voir le bon plan</a>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>
